@@ -1,0 +1,23 @@
+* text=auto
+
+# Use LF line endings in source files (repo stores LF; Windows can checkout CRLF if autocrlf=true)
+*.js    text eol=lf
+*.ts    text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+
+# Treat images and other binaries as binary (no EOL conversion)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.mp4   binary
+*.webm  binary
+
+# Optional: keep minified vendor files as-is (no normalization)
+vendor/* binary

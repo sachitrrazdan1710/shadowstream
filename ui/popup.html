@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ShadowStream</title>
+  <style>
+    :root { --bg:#0b1220; --ring:#1e2a44; --on:#3ad16f; --off:#3c4a6b; --text:#e6eaf2; --muted:#93a0bd; }
+    body { margin:0; padding:16px; width:300px; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    .center{ display:grid; place-items:center; gap:10px; }
+    .panel{ background:rgba(255,255,255,.03); border-radius:14px; padding:12px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06); }
+    .knob{ width:140px; height:140px; border-radius:50%; background:radial-gradient(circle at 50% 40%, #0f1a2f, #0b1220 70%); position:relative; cursor:pointer; user-select:none; box-shadow:inset 0 0 0 4px var(--ring), 0 8px 30px rgba(0,0,0,.35); transition:transform .12s ease; }
+    .knob:active{ transform:scale(0.98); }
+    .ring{ position:absolute; inset:10px; border-radius:50%; box-shadow:inset 0 0 0 8px var(--off); transition:box-shadow .2s ease; }
+    .knob.on .ring{ box-shadow:inset 0 0 0 8px var(--on); }
+    .glyph{ position:absolute; inset:0; display:grid; place-items:center; }
+    .glyph svg{ width:28px; height:28px; color:#eaf3ff; opacity:.9; }
+    .label{ font-weight:700; letter-spacing:.3px; }
+    .hint{ color:var(--muted); font-size:12px; text-align:center; }
+    .row{ display:flex; gap:10px; align-items:center; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+    .pill{ font-size:11px; padding:4px 8px; border-radius:999px; background:#0f1b31; color:#c7d1ea; }
+    .pill.auto{ background:#123351; color:#bfe6ff; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="center">
+      <div id="knob" class="knob" role="button" aria-pressed="false" tabindex="0">
+        <div class="ring"></div>
+        <div class="glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v8m6.364-4.364a8 8 0 11-12.728 0"/>
+          </svg>
+        </div>
+      </div>
+      <div id="state" class="label">OFF</div>
+      <div id="hint" class="hint">ShadowStream is disabled. Click to turn ON.</div>
+
+      <div class="row">
+        <span class="pill">Chunk KB: <span id="chunkKBVal"></span></span>
+        <span class="pill">Prefetch MB: <span id="prefetchMBVal"></span></span>
+        <span class="pill">HLS: <span id="hlsVal"></span></span>
+        <span class="pill auto" id="autoPill">AUTO</span>
+      </div>
+
+      <div class="row" style="margin-top:6px;">
+        <span class="pill">Live Chunk KB: <span id="liveChunkKB">—</span></span>
+        <span class="pill">Live Prefetch MB: <span id="livePrefetchMB">—</span></span>
+        <span class="pill">Avg KB/s: <span id="avgKBps">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

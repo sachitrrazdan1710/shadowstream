@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ShadowStream Options</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; padding: 20px; max-width: 720px; }
+    label { display:flex; align-items:center; gap:8px; margin:10px 0; }
+    input[type=number]{ width:120px; }
+  </style>
+</head>
+<body>
+  <h2>ShadowStream Options</h2>
+  <p>Global defaults for buffering behavior.</p>
+  <label><input id="enabled" type="checkbox"> Enable ShadowStream</label>
+  <p><label>Chunk size (KB): <input id="chunkKB" type="number" min="64" step="64"></label></p>
+  <p><label>Prefetch (MB): <input id="prefetchMB" type="number" min="5" step="5"></label></p>
+  <label><input id="hlsBoost" type="checkbox"> Enable HLS tuning</label>
+  <p><button id="save">Save</button></p>
+
+  <script src="options.js"></script>
+</body>
+</html>
